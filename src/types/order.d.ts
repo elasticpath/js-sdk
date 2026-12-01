@@ -54,8 +54,9 @@ export interface OrderShippingAddress extends OrderAddressBase {
 export interface OrderBillingAddress extends OrderAddressBase {}
 
 /**
- * The JSON type of a value follows its definition's `field_type`: a boolean,
+ * The API checks a value against its definition's `field_type`: a boolean,
  * a number for `integer` and `float`, and a string for `string` and `date`.
+ * Values saved before that check can be any of the three.
  */
 export type ExtendedAttributeValue = string | number | boolean
 
