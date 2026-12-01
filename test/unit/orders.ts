@@ -580,22 +580,38 @@ describe('ElasticPath orders', () => {
       .put('/orders/order-1', {
         data: {
           type: 'order',
-          extended_attributes: { procurement_id: 'P-1', old_key: null }
+          extended_attributes: {
+            procurement_id: 'P-1',
+            is_gift: true,
+            points: 3,
+            old_key: null
+          }
         }
       })
       .reply(200, {
         data: {
           id: 'order-1',
           type: 'order',
-          extended_attributes: { procurement_id: 'P-1' }
+          extended_attributes: {
+            procurement_id: 'P-1',
+            is_gift: true,
+            points: 3
+          }
         }
       })
 
     return ElasticPath.Orders.Update('order-1', {
-      extended_attributes: { procurement_id: 'P-1', old_key: null }
+      extended_attributes: {
+        procurement_id: 'P-1',
+        is_gift: true,
+        points: 3,
+        old_key: null
+      }
     }).then(response => {
       assert.deepEqual(response.data.extended_attributes, {
-        procurement_id: 'P-1'
+        procurement_id: 'P-1',
+        is_gift: true,
+        points: 3
       })
     })
   })

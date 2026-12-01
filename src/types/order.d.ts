@@ -53,12 +53,21 @@ export interface OrderShippingAddress extends OrderAddressBase {
 
 export interface OrderBillingAddress extends OrderAddressBase {}
 
-export type ExtendedAttributes = Record<string, string>
+/**
+ * The JSON type of a value follows its definition's `field_type`: a boolean,
+ * a number for `integer` and `float`, and a string for `string` and `date`.
+ */
+export type ExtendedAttributeValue = string | number | boolean
+
+export type ExtendedAttributes = Record<string, ExtendedAttributeValue>
 
 /**
  * A `null` value removes the key; keys that are not sent are kept.
  */
-export type ExtendedAttributesUpdate = Record<string, string | null>
+export type ExtendedAttributesUpdate = Record<
+  string,
+  ExtendedAttributeValue | null
+>
 
 /**
  * Core Object Base Interface
